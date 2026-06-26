@@ -1,0 +1,553 @@
+<!--
+  راهنمای سریع استفاده از این قالب
+  ──────────────────────────────
+  ۱) هر متنی داخل [ ] هست (مثل [نام مرکز]، [شماره تماس]) را با اطلاعات واقعی جایگزین کنید.
+  ۲) باکس‌های خاکستری با علامت 📷 جای عکس واقعی هستند؛ به‌جای آن‌ها تگ <img src="..."> بگذارید.
+  ۳. لینک دکمه‌ها (href="#") را به آدرس واقعی فرم رزرو نوبت / تماس / واتس‌اپ وصل کنید.
+  ۴) رنگ‌ها، فونت‌ها و فاصله‌ها همگی در ابتدای بخش <style> با متغیرهای :root قابل تغییر سریع‌اند —
+     لازم نیست در کل فایل دنبال رنگ بگردید.
+  ۵) سه مقاله‌ی نمونه در بخش «مقالات آموزشی» به محتوایی که قبلاً نوشته شد اشاره دارند؛ لینک‌هایشان را
+     به آدرس واقعی صفحه‌ی هر مقاله وصل کنید.
+-->
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[نام مرکز] — گفتاردرمانی و کاردرمانی تخصصی پارکینسون</title>
+<meta name="description" content="گفتاردرمانی و کاردرمانی تخصصی برای بیماران پارکینسون، با امکان ارائه خدمات در منزل.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ===== توکن‌های طراحی ===== */
+  :root{
+    --pine-900:#123448;
+    --pine-700:#1B4A66;
+    --pine-600:#28617F;
+    --paper:#F7F4EC;
+    --sand:#E9E8DD;
+    --ink:#17252E;
+    --ink-soft:#45606D;
+    --cream:#F7F4EC;
+    --clay:#C97A4D;
+    --clay-deep:#A1522D;
+    --gold:#D6A24A;
+    --mint:#BFD9EA;
+    --shadow:0 16px 36px -14px rgba(18,52,72,.38);
+    --shadow-sm:0 6px 16px -8px rgba(18,52,72,.3);
+    --radius:18px;
+    --radius-sm:10px;
+    --font-display:'Noto Naskh Arabic', 'Vazirmatn', serif;
+    --font-body:'Vazirmatn', Tahoma, sans-serif;
+    --container:1120px;
+  }
+
+  *{box-sizing:border-box;}
+  html{font-size:112.5%; scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.75;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  ul{margin:0; padding:0; list-style:none;}
+  h1,h2,h3{font-family:var(--font-display); margin:0 0 .5em; line-height:1.35; font-weight:700; color:var(--ink);}
+  p{margin:0 0 1em;}
+  .container{max-width:var(--container); margin:0 auto; padding:0 24px;}
+  section{padding:88px 0;}
+
+  :focus-visible{outline:3px solid var(--gold); outline-offset:3px; border-radius:4px;}
+
+  /* ===== دکمه‌ها ===== */
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 28px; border-radius:999px;
+    font-family:var(--font-body); font-weight:700; font-size:1rem;
+    border:2px solid transparent; cursor:pointer; transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    min-height:48px;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn--primary{background:var(--clay-deep); color:var(--cream); box-shadow:var(--shadow-sm);}
+  .btn--primary:hover{background:var(--clay);}
+  .btn--ghost{background:transparent; border-color:rgba(247,244,236,.55); color:var(--cream);}
+  .btn--ghost:hover{background:rgba(247,244,236,.12);}
+  .btn--outline{background:transparent; border-color:var(--pine-700); color:var(--pine-700);}
+  .btn--outline:hover{background:var(--pine-700); color:var(--cream);}
+
+  /* ===== هدر ===== */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    background:var(--pine-900); color:var(--cream);
+    box-shadow:0 2px 14px rgba(0,0,0,.18);
+  }
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:16px 24px; max-width:var(--container); margin:0 auto;}
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand__mark{
+    width:42px; height:42px; border-radius:50%;
+    background:var(--pine-700); display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .brand__name{font-family:var(--font-display); font-size:1.15rem; font-weight:700; color:var(--cream);}
+  .brand__tag{font-size:.78rem; color:var(--mint); margin-top:2px;}
+  .nav__links{display:flex; align-items:center; gap:28px;}
+  .nav__links a{font-weight:500; font-size:.96rem; color:var(--cream); opacity:.9; padding:6px 2px; border-bottom:2px solid transparent;}
+  .nav__links a:hover{opacity:1; border-color:var(--gold);}
+  .nav__cta{display:flex; align-items:center; gap:14px;}
+  .nav__toggle{display:none; background:none; border:none; color:var(--cream); cursor:pointer; padding:8px;}
+  .nav__toggle svg{width:26px; height:26px;}
+
+  @media (max-width:860px){
+    .nav__links{
+      position:absolute; inset-inline:0; top:100%; background:var(--pine-900);
+      flex-direction:column; align-items:flex-start; gap:0; padding:6px 24px 18px;
+      max-height:0; overflow:hidden; transition:max-height .25s ease;
+    }
+    .nav__links.is-open{max-height:340px;}
+    .nav__links a{display:block; width:100%; padding:12px 0; border-bottom:1px solid rgba(247,244,236,.1);}
+    .nav__toggle{display:inline-flex;}
+    .nav__cta .btn--ghost{display:none;}
+  }
+
+  /* ===== هیرو ===== */
+  .hero{background:var(--pine-900); color:var(--cream); padding:96px 0 64px; position:relative; overflow:hidden;}
+  .hero .container{position:relative; z-index:1;}
+  .hero__blob{position:absolute; border-radius:50%; filter:blur(54px); pointer-events:none; z-index:0;}
+  .hero__blob--1{width:380px; height:380px; top:-130px; inset-inline-end:-110px; opacity:.4;
+    background:radial-gradient(circle, var(--pine-600), transparent 70%); animation:blobFloat 16s ease-in-out infinite;}
+  .hero__blob--2{width:300px; height:300px; bottom:-140px; inset-inline-start:-90px; opacity:.22;
+    background:radial-gradient(circle, var(--gold), transparent 70%); animation:blobFloat 20s ease-in-out infinite reverse;}
+  @keyframes blobFloat{0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(-18px,18px) scale(1.08);}}
+
+  @keyframes fadeUp{from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:translateY(0);}}
+  @keyframes fadeIn{from{opacity:0;} to{opacity:1;}}
+
+  .hero__eyebrow{
+    display:inline-block; font-size:.85rem; font-weight:600; letter-spacing:.02em;
+    color:var(--mint); background:rgba(191,217,234,.12); padding:7px 16px; border-radius:999px; margin-bottom:22px;
+    animation:fadeUp .7s ease both; animation-delay:.05s;
+  }
+  .hero h1{font-size:clamp(2.1rem, 4.6vw, 3.3rem); max-width:18ch; color:var(--cream);}
+  .hero h1 .word{display:inline-block; overflow:hidden; vertical-align:top; padding-bottom:.08em;}
+  .hero h1 .word-inner{display:inline-block; transform:translateY(115%); opacity:0;
+    transition:transform .7s cubic-bezier(.22,1,.36,1), opacity .55s ease;}
+  .hero h1.is-ready .word-inner{transform:translateY(0); opacity:1;}
+  .hero p.lead{font-size:1.15rem; max-width:46ch; color:rgba(247,244,236,.85); animation:fadeUp .7s ease both; animation-delay:.5s;}
+  .hero__actions{display:flex; flex-wrap:wrap; gap:16px; margin:34px 0 56px; animation:fadeUp .7s ease both; animation-delay:.65s;}
+  .wave{width:100%; max-width:760px; height:auto; display:block; animation:fadeIn 1s ease both; animation-delay:.75s;}
+  .wave-caption{font-size:.88rem; color:rgba(247,244,236,.65); margin-top:14px; animation:fadeUp .7s ease both; animation-delay:1.6s;}
+
+  /* جداکننده‌ی موج آرام بین بخش‌ها — پژواک ساکت همان نشانه‌ی هیرو */
+  .divider{display:block; width:100%; height:34px; margin:0 auto;}
+
+  /* ===== کارت‌های دوستونه: «این سایت برای چه کسانی است» ===== */
+  .audience{background:var(--paper);}
+  .audience__grid{display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:40px;}
+  .audience__card{background:var(--sand); border-radius:var(--radius); padding:34px;}
+  .audience__card h3{font-size:1.25rem; margin-bottom:10px;}
+  .audience__card p{color:var(--ink-soft); margin:0;}
+  @media (max-width:760px){.audience__grid{grid-template-columns:1fr;}}
+
+  /* ===== بخش معرفی: چرا مداخله تخصصی اهمیت دارد ===== */
+  .why{background:var(--sand);}
+  .why__head{max-width:60ch;}
+  .why__grid{display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:44px;}
+  .why__item{background:var(--paper); border-radius:var(--radius); padding:26px 22px; box-shadow:var(--shadow-sm);}
+  .icon-badge{
+    width:52px; height:52px; border-radius:50%;
+    background:linear-gradient(135deg, var(--pine-600), var(--pine-900));
+    display:flex; align-items:center; justify-content:center; margin-bottom:16px;
+    position:relative; box-shadow:var(--shadow-sm);
+    transition:transform .3s cubic-bezier(.22,1,.36,1);
+  }
+  .icon-badge::after{
+    content:''; position:absolute; top:-3px; inset-inline-start:-3px;
+    width:11px; height:11px; border-radius:50%; background:var(--gold);
+    box-shadow:0 0 0 3px var(--paper);
+  }
+  .icon-badge svg{width:24px; height:24px; stroke:var(--mint); fill:none;}
+  .why__item:hover .icon-badge, .service-card:hover .icon-badge{transform:scale(1.08) rotate(-4deg);}
+  .why__item h3{font-size:1.05rem; margin-bottom:6px;}
+  .why__item p{font-size:.94rem; color:var(--ink-soft); margin:0;}
+  @media (max-width:960px){.why__grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:560px){.why__grid{grid-template-columns:1fr;}}
+
+  /* ===== خدمات ===== */
+  .services{background:var(--paper);}
+  .services__grid{display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:44px;}
+  .service-card{
+    border:1px solid rgba(23,37,46,.08); border-radius:var(--radius); padding:36px;
+    background:var(--cream); box-shadow:var(--shadow-sm); transition:box-shadow .2s ease, transform .2s ease;
+  }
+  .service-card:hover{box-shadow:var(--shadow); transform:translateY(-3px);}
+  .service-card .icon-badge{background:linear-gradient(135deg, var(--clay), var(--clay-deep));}
+  .service-card .icon-badge::after{background:var(--mint); box-shadow:0 0 0 3px var(--cream);}
+  .service-card .icon-badge svg{stroke:var(--cream);}
+  .service-card h3{font-size:1.3rem;}
+  .service-card p{color:var(--ink-soft);}
+  .service-card .more{display:inline-flex; gap:6px; font-weight:700; color:var(--clay-deep); margin-top:6px;}
+  @media (max-width:760px){.services__grid{grid-template-columns:1fr;}}
+
+  /* ===== خدمات در منزل ===== */
+  .home-visit{background:var(--pine-700); color:var(--cream);}
+  .home-visit__inner{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center;}
+  .home-visit h2{color:var(--cream);}
+  .home-visit p{color:rgba(247,244,236,.85); font-size:1.05rem;}
+  .home-visit__art{
+    background:linear-gradient(160deg, rgba(247,244,236,.14), rgba(247,244,236,.04));
+    border-radius:var(--radius);
+    aspect-ratio:4/3; display:flex; align-items:center; justify-content:center;
+    position:relative; overflow:hidden;
+  }
+  .home-visit__art svg{width:58%; max-width:220px;}
+  @media (max-width:860px){.home-visit__inner{grid-template-columns:1fr;}}
+
+  /* ===== درباره من ===== */
+  .about{background:var(--paper);}
+  .about__inner{display:grid; grid-template-columns:300px 1fr; gap:48px; align-items:start;}
+  .about__photo{
+    width:100%; aspect-ratio:1/1; border-radius:var(--radius); background:var(--sand);
+    display:flex; align-items:center; justify-content:center; color:var(--ink-soft); font-size:.95rem; text-align:center; padding:16px;
+    border:1px dashed rgba(23,37,46,.25);
+  }
+  .badges{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;}
+  .badge{background:var(--sand); color:var(--pine-900); font-size:.85rem; font-weight:600; padding:7px 14px; border-radius:999px;}
+  @media (max-width:760px){.about__inner{grid-template-columns:1fr;} .about__photo{max-width:240px; margin:0 auto;}}
+
+  /* ===== مقالات آموزشی ===== */
+  .articles{background:var(--sand);}
+  .articles__grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px; margin-top:44px;}
+  .article-card{background:var(--paper); border-radius:var(--radius); padding:28px; box-shadow:var(--shadow-sm); height:100%;}
+  .article-card span.kicker{font-size:.78rem; font-weight:700; color:var(--clay-deep); letter-spacing:.02em;}
+  .article-card h3{font-size:1.08rem; margin:10px 0 10px;}
+  .article-card p{font-size:.92rem; color:var(--ink-soft);}
+  .article-card .more{font-weight:700; color:var(--pine-700); display:inline-flex; gap:6px;}
+  @media (max-width:860px){.articles__grid{grid-template-columns:1fr;}}
+
+  /* ===== تماس / فراخوان پایانی ===== */
+  .cta-final{background:var(--pine-900); color:var(--cream); text-align:center;}
+  .cta-final h2{color:var(--cream); font-size:clamp(1.6rem,3.4vw,2.3rem);}
+  .cta-final p{color:rgba(247,244,236,.8); max-width:50ch; margin:0 auto 30px;}
+  .cta-final .btn-row{display:flex; gap:16px; justify-content:center; flex-wrap:wrap;}
+  .contact-info{margin-top:38px; font-size:.95rem; color:rgba(247,244,236,.75); display:flex; gap:28px; justify-content:center; flex-wrap:wrap;}
+
+  /* ===== فوتر ===== */
+  footer.site{background:var(--pine-900); color:rgba(247,244,236,.7); padding:36px 0; border-top:1px solid rgba(247,244,236,.12);}
+  .footer__inner{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; font-size:.88rem;}
+  .footer__links{display:flex; gap:20px; flex-wrap:wrap;}
+
+  /* ===== نمایش هنگام اسکرول ===== */
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.is-visible{opacity:1; transform:translateY(0);}
+
+  .reveal-item{opacity:0; transform:translateY(18px) scale(.96); transition:opacity .55s ease, transform .55s cubic-bezier(.22,1,.36,1);}
+  .reveal-item.is-visible{opacity:1; transform:translateY(0) scale(1);}
+  .audience__grid .audience__card:nth-child(1){transition-delay:.05s;}
+  .audience__grid .audience__card:nth-child(2){transition-delay:.18s;}
+  .why__grid .why__item:nth-child(1){transition-delay:.05s;}
+  .why__grid .why__item:nth-child(2){transition-delay:.16s;}
+  .why__grid .why__item:nth-child(3){transition-delay:.27s;}
+  .why__grid .why__item:nth-child(4){transition-delay:.38s;}
+  .services__grid .service-card:nth-child(1){transition-delay:.05s;}
+  .services__grid .service-card:nth-child(2){transition-delay:.2s;}
+  .articles__grid .article-card:nth-child(1){transition-delay:.05s;}
+  .articles__grid .article-card:nth-child(2){transition-delay:.18s;}
+  .articles__grid .article-card:nth-child(3){transition-delay:.31s;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; scroll-behavior:auto !important; animation:none !important;}
+    .reveal, .reveal-item{opacity:1; transform:none;}
+    .hero h1 .word-inner{transform:none !important; opacity:1 !important;}
+    .hero__eyebrow, .hero p.lead, .hero__actions, .wave, .wave-caption{opacity:1 !important; transform:none !important;}
+    .hero__blob{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <nav class="nav">
+    <a href="#" class="brand" aria-label="صفحه اصلی [نام مرکز]">
+      <span class="brand__mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#BFD9EA" stroke-width="1.8">
+          <path d="M3 13c2-4 4-6 5-2s2 6 4-1 3-7 5-2 2 5 4 2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span>
+        <span class="brand__name">[نام مرکز]</span><br>
+        <span class="brand__tag">گفتاردرمانی و کاردرمانی پارکینسون</span>
+      </span>
+    </a>
+
+    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="باز کردن منو">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+    </button>
+
+    <ul class="nav__links" id="navLinks">
+      <li><a href="#audience">خانه</a></li>
+      <li><a href="#services">خدمات</a></li>
+      <li><a href="#home-visit">خدمات در منزل</a></li>
+      <li><a href="#about">درباره من</a></li>
+      <li><a href="#articles">مقالات</a></li>
+      <li><a href="#contact">تماس</a></li>
+    </ul>
+
+    <div class="nav__cta">
+      <a href="#contact" class="btn btn--ghost">رزرو مشاوره</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero__blob hero__blob--1" aria-hidden="true"></div>
+  <div class="hero__blob hero__blob--2" aria-hidden="true"></div>
+  <div class="container">
+    <span class="hero__eyebrow">مسیر بازگشت به ثبات</span>
+    <h1 id="heroTitle">زندگی با ثبات بیشتر، حتی با پارکینسون</h1>
+    <p class="lead">همراه شما برای حفظ گفتار رسا، بلع ایمن و استقلال در فعالیت‌های روزمره — با خدماتی که در صورت نیاز تا درِ خانه‌تان هم می‌آید.</p>
+    <div class="hero__actions">
+      <a href="#contact" class="btn btn--primary">رزرو مشاوره اولیه</a>
+      <a href="#services" class="btn btn--ghost">آشنایی با خدمات</a>
+    </div>
+
+    <svg class="wave" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="waveGrad" x1="100%" y1="0%" x2="0%" y2="0%">
+          <stop offset="0%" stop-color="#D6A24A"/>
+          <stop offset="50%" stop-color="#D6A24A"/>
+          <stop offset="78%" stop-color="#8FB9D0"/>
+          <stop offset="100%" stop-color="#BFD9EA"/>
+        </linearGradient>
+      </defs>
+      <path d="M982,58 L958,84 L936,32 L912,90 L888,28 L864,82 L840,38 L816,78 L792,44 L768,70 L746,50
+               C 722,40 700,72 678,58
+               C 656,46 634,70 612,58
+               C 590,46 568,70 546,58
+               C 524,46 502,70 480,58
+               C 458,46 436,70 414,58
+               C 392,46 370,70 348,58
+               C 326,46 304,70 282,58
+               C 260,46 238,70 216,58
+               C 194,46 172,70 150,58
+               C 128,46 106,70 84,58
+               C 62,46 40,62 18,58"
+            fill="none" stroke="url(#waveGrad)" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+    <p class="wave-caption">از لرزش و بی‌ثباتی، به‌سوی گفتار و حرکت با ثبات‌تر — با درمان تخصصی.</p>
+  </div>
+</section>
+
+<section class="audience reveal" id="audience">
+  <div class="container">
+    <h2>این سایت برای چه کسانی است؟</h2>
+    <p style="max-width:62ch; color:var(--ink-soft);">اگر شما یا یکی از عزیزانتان با پارکینسون زندگی می‌کنید، اینجا اطلاعات تخصصی و راه دسترسی به درمان را در یک جا پیدا می‌کنید.</p>
+    <div class="audience__grid">
+      <div class="audience__card reveal-item">
+        <h3>برای بیماران</h3>
+        <p>اطلاعات قابل‌اعتماد درباره‌ی پارکینسون و راهکارهای عملی برای حفظ گفتار رسا، بلع ایمن و استقلال روزمره.</p>
+      </div>
+      <div class="audience__card reveal-item">
+        <h3>برای خانواده‌ها</h3>
+        <p>راهنمایی برای درک نشانه‌های مهم، کاهش نگرانی‌های روزمره، و دسترسی آسان‌تر به درمان تخصصی برای والدینتان.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why reveal" id="why">
+  <div class="container">
+    <div class="why__head">
+      <h2>چرا مداخله تخصصی اهمیت دارد؟</h2>
+      <p style="color:var(--ink-soft);">درمان به‌موقع و تخصصی می‌تواند تأثیر واقعی و قابل‌اندازه‌گیری روی زندگی روزمره داشته باشد.</p>
+    </div>
+    <div class="why__grid">
+      <div class="why__item reveal-item">
+        <span class="icon-badge"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M5 9v6m4-9v12m4-9v6m4-3v3" stroke-linecap="round"/></svg></span>
+        <h3>رسایی صدا</h3>
+        <p>گفتار واضح‌تر و صدای رساتر برای ارتباط راحت‌تر.</p>
+      </div>
+      <div class="why__item reveal-item">
+        <span class="icon-badge"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M6 11c0-3 2.5-7 6-7s6 4 6 7-2 4-2 7H8c0-3-2-4-2-7Z" stroke-linejoin="round"/></svg></span>
+        <h3>بلع ایمن‌تر</h3>
+        <p>کاهش خطر خفگی و عوارض جدی هنگام خوردن و نوشیدن.</p>
+      </div>
+      <div class="why__item reveal-item">
+        <span class="icon-badge"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 4v4M12 16v4M4 12h4M16 12h4" stroke-linecap="round"/><circle cx="12" cy="12" r="3.2"/></svg></span>
+        <h3>استقلال روزمره</h3>
+        <p>توانایی بیشتر برای انجام مستقل کارهای ساده‌ی روزانه.</p>
+      </div>
+      <div class="why__item reveal-item">
+        <span class="icon-badge"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M8 13a4 4 0 0 0 8 0M9 9h.01M15 9h.01" stroke-linecap="round"/><circle cx="12" cy="12" r="8.5"/></svg></span>
+        <h3>اعتماد به‌نفس</h3>
+        <p>راحتی بیشتر در ارتباط و حضور در تعاملات اجتماعی.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services reveal" id="services">
+  <div class="container">
+    <h2>خدمات ما</h2>
+    <div class="services__grid">
+      <article class="service-card reveal-item">
+        <span class="icon-badge"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M5 9v6m4-9v12m4-9v6m4-3v3" stroke-linecap="round"/></svg></span>
+        <h3>گفتاردرمانی تخصصی پارکینسون</h3>
+        <p>ارزیابی و درمان اختلالات گفتار، صدا و بلع، با تمرکز بر تقویت رسایی صدا و حفظ ارتباط مؤثر.</p>
+        <a href="#" class="more">بیشتر بدانید ←</a>
+      </article>
+      <article class="service-card reveal-item">
+        <span class="icon-badge"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M7 11V7a2 2 0 1 1 4 0v4M11 11V6a2 2 0 1 1 4 0v5M15 11V8a2 2 0 1 1 4 0v6c0 3-2 5-5 5h-2c-2 0-3-1-4-2l-3-3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>کاردرمانی تخصصی پارکینسون</h3>
+        <p>بهبود توانایی فعالیت‌های روزمره، تمرینات حرکتی هدفمند و راهکارهای عملی برای ایمنی و استقلال بیشتر در خانه.</p>
+        <a href="#" class="more">بیشتر بدانید ←</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="home-visit reveal" id="home-visit">
+  <div class="container">
+    <div class="home-visit__inner">
+      <div>
+        <h2>خدمات در منزل — درمان در محیطی که برایتان آشناست</h2>
+        <p>رفت‌وآمد برای بیماران پارکینسون می‌تواند دشوار و خسته‌کننده باشد. به همین دلیل، گفتاردرمانی و کاردرمانی در منزل را به‌عنوان بخش اصلی خدمات خود ارائه می‌دهیم؛ با کمترین استرس و بیشترین تأثیر، در محیط زندگی واقعی شما.</p>
+        <a href="#contact" class="btn btn--primary">درخواست خدمت در منزل</a>
+      </div>
+      <div class="home-visit__art" aria-hidden="true">
+        <svg viewBox="0 0 200 200" fill="none">
+          <circle cx="100" cy="100" r="92" fill="rgba(247,244,236,.07)"/>
+          <path d="M40 110 L100 58 L160 110 V160 H40 Z" fill="#BFD9EA" opacity=".18"/>
+          <path d="M55 112 L100 74 L145 112 V158 H55 Z" fill="none" stroke="#F7F4EC" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M88 158 V128 H112 V158" fill="none" stroke="#D6A24A" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M86 118c0-7 6-11 11-11 3 0 6 1.5 7 4 1-2.5 4-4 7-4 5 0 11 4 11 11 0 8-11 17-18 22-7-5-18-14-18-22Z" fill="#C97A4D"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about reveal" id="about">
+  <div class="container">
+    <h2>درباره‌ی من</h2>
+    <div class="about__inner">
+      <div class="about__photo" aria-hidden="true">📷 عکس شما</div>
+      <div>
+        <p style="font-size:1.05rem;">من [نام شما]، گفتاردرمانگر با تخصص و تجربه‌ی تمرکزی در حوزه‌ی پارکینسون هستم. [۱ تا ۲ جمله درباره‌ی سال‌های تجربه، رویکرد درمانی، یا گواهینامه‌های تخصصی مرتبط.]</p>
+        <div class="badges">
+          <span class="badge">[X سال تجربه]</span>
+          <span class="badge">[گواهینامه تخصصی]</span>
+          <span class="badge">گفتاردرمانی و کاردرمانی پارکینسون</span>
+        </div>
+        <a href="#" class="btn btn--outline" style="margin-top:24px;">بیشتر درباره من</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="articles reveal" id="articles">
+  <div class="container">
+    <h2>مقالات آموزشی</h2>
+    <div class="articles__grid">
+      <article class="article-card reveal-item">
+        <span class="kicker">برای خانواده‌ها</span>
+        <h3>وقتی پدر یا مادرتان با پارکینسون زندگی می‌کند</h3>
+        <p>نگرانی‌های شایع فرزندان درباره‌ی بلع، حرکت و وابستگی — و چه زمانی باید کمک تخصصی گرفت.</p>
+        <a href="#" class="more">مطالعه مقاله ←</a>
+      </article>
+      <article class="article-card reveal-item">
+        <span class="kicker">آموزشی</span>
+        <h3>پارکینسون چیست و چرا اتفاق می‌افتد؟</h3>
+        <p>توضیح ساده و علمی دلایل ایجاد پارکینسون، برای بیماران و خانواده‌ها.</p>
+        <a href="#" class="more">مطالعه مقاله ←</a>
+      </article>
+      <article class="article-card reveal-item">
+        <span class="kicker">ایمنی</span>
+        <h3>[نکات ایمنی غذا خوردن برای بیماران پارکینسون]</h3>
+        <p>[توضیح کوتاه مقاله — جای‌گزین با عنوان و خلاصه مقاله واقعی شما]</p>
+        <a href="#" class="more">مطالعه مقاله ←</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final reveal" id="contact">
+  <div class="container">
+    <h2>آماده‌اید شروع کنیم؟</h2>
+    <p>برای دریافت مشاوره‌ی اولیه یا رزرو نوبت گفتاردرمانی و کاردرمانی در منزل، همین امروز با ما در تماس باشید.</p>
+    <div class="btn-row">
+      <a href="#" class="btn btn--primary">تماس با ما</a>
+      <a href="#" class="btn btn--ghost">رزرو آنلاین نوبت</a>
+    </div>
+    <div class="contact-info">
+      <span>📞 [شماره تماس]</span>
+      <span>📧 [ایمیل]</span>
+      <span>📍 [شهر / منطقه‌ی پوشش خدمات در منزل]</span>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="container footer__inner">
+    <span>© ۱۴۰۴ [نام مرکز]. تمامی حقوق محفوظ است.</span>
+    <div class="footer__links">
+      <a href="#services">خدمات</a>
+      <a href="#about">درباره من</a>
+      <a href="#articles">مقالات</a>
+      <a href="#contact">تماس</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // منوی موبایل
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', false);
+  }));
+
+  // پخش متن تیتر هیرو به کلمات برای انیمیشن ورود
+  const heroTitle = document.getElementById('heroTitle');
+  if (heroTitle) {
+    const words = heroTitle.textContent.trim().split(/\s+/);
+    heroTitle.innerHTML = words.map((w, i) =>
+      `<span class="word"><span class="word-inner" style="transition-delay:${0.55 + i * 0.09}s">${w}</span></span>`
+    ).join(' ');
+    requestAnimationFrame(() => requestAnimationFrame(() => heroTitle.classList.add('is-ready')));
+  }
+
+  // رسم تدریجی خط موج هیرو (از لرزش به ثبات)
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wavePath = document.querySelector('.wave path');
+  if (wavePath && !prefersReducedMotion) {
+    const len = wavePath.getTotalLength();
+    wavePath.style.strokeDasharray = len;
+    wavePath.style.strokeDashoffset = len;
+    requestAnimationFrame(() => {
+      wavePath.style.transition = 'stroke-dashoffset 2.3s cubic-bezier(.22,1,.36,1) .8s';
+      wavePath.style.strokeDashoffset = '0';
+    });
+  }
+
+  // نمایش تدریجی بخش‌ها و باکس‌های اطلاعاتی هنگام اسکرول
+  const revealEls = document.querySelectorAll('.reveal, .reveal-item');
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => obs.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+  }
+</script>
+
+</body>
+</html>
